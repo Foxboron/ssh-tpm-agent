@@ -146,22 +146,21 @@ func InstallSshdConf() error {
 
 func GetParentHandle(ph string) (tpm2.TPMHandle, error) {
 	switch ph {
-	case "endoresement", "e":
+	case "owner", "o":
+		return tpm2.TPMRHOwner, nil
+	case "endorsement", "endoresement", "e":
 		return tpm2.TPMRHEndorsement, nil
 	case "null", "n":
 		return tpm2.TPMRHNull, nil
-	case "plattform", "p":
+	case "platform", "plattform", "p":
 		return tpm2.TPMRHPlatform, nil
-	case "owner", "o":
-		fallthrough
-	default:
-		h, err := strconv.ParseUint(ph, 0, 32)
-		if err != nil {
-			return tpm2.TPMRHOwner, nil
-		}
-		if !keyfile.IsMSO(tpm2.TPMHandle(h), keyfile.TPM_HT_PERSISTENT) {
-			return 0, fmt.Errorf("%s is not a persistent handle", ph)
-		}
-		return tpm2.TPMHandle(h), nil
 	}
+	h, err := strconv.ParseUint(ph, 0, 32)
+	if err != nil {
+		return 0, fmt.Errorf("%s is not a hierarchy or a persistent handle", ph)
+	}
+	if !keyfile.IsMSO(tpm2.TPMHandle(h), keyfile.TPM_HT_PERSISTENT) {
+		return 0, fmt.Errorf("%s is not a persistent handle", ph)
+	}
+	return tpm2.TPMHandle(h), nil
 }

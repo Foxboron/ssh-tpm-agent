@@ -19,6 +19,26 @@ func TestGetParentHandle(t *testing.T) {
 			want:   tpm2.TPMRHOwner,
 		},
 		{
+			text:   "endorsement",
+			handle: "endorsement",
+			want:   tpm2.TPMRHEndorsement,
+		},
+		{
+			text:   "platform",
+			handle: "platform",
+			want:   tpm2.TPMRHPlatform,
+		},
+		{
+			text:   "null, short",
+			handle: "n",
+			want:   tpm2.TPMRHNull,
+		},
+		{
+			text:    "unknown name",
+			handle:  "nul",
+			wanterr: true,
+		},
+		{
 			text:   "persistent handle",
 			handle: "0x81000001",
 			want:   0x81000001,
